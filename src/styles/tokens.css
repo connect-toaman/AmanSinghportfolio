@@ -1,0 +1,34 @@
+:root {
+  /* Core Monochrome & Metallic Palette */
+  --color-obsidian: #050505;
+  --color-graphite: #111113;
+  --color-slate-dark: #1c1c20;
+  --color-border-subtle: rgba(192, 194, 201, 0.14);
+  --color-border-strong: rgba(232, 233, 237, 0.32);
+
+  --color-platinum: #e8e9ed;
+  --color-silver: #c0c2c9;
+  --color-ash: #7a7d85;
+
+  /* Glass & Surface Treatments */
+  --surface-glass: rgba(17, 17, 19, 0.68);
+  --surface-glass-elevated: rgba(28, 28, 32, 0.78);
+  --gradient-metallic: linear-gradient(135deg, #e8e9ed 0%, #8e929b 50%, #e8e9ed 100%);
+  --gradient-obsidian-fade: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, #050505 100%);
+
+  /* Typography Scale */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing & Layout */
+  --nav-height: 4.5rem;
+  --container-max: 82rem;
+  --section-py: clamp(5rem, 10vw, 9rem);
+
+  /* Motion Curves */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 380ms;
+  --duration-slow: 720ms;
+}
