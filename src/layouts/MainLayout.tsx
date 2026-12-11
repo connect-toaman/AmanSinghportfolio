@@ -22,7 +22,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   }, [reducedMotion]);
 
   return (
-    <div className="relative min-h-screen bg-obsidian text-platinum flex flex-col">
+    <div className="relative w-full max-w-full overflow-x-hidden min-h-[100svh] bg-obsidian text-platinum flex flex-col">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -36,12 +36,12 @@ export function MainLayout({ children }: MainLayoutProps) {
 
       <main
         id="main-content"
-        className="relative z-10 flex-1 pt-[var(--nav-height)] pointer-events-none [&_*]:pointer-events-auto"
+        className="relative z-10 w-full flex-1 pt-[var(--nav-height)] pointer-events-none [&_*]:pointer-events-auto"
       >
         {children}
       </main>
 
-      <div className="relative z-10">
+      <div className="relative z-10 w-full">
         <Footer />
       </div>
     </div>

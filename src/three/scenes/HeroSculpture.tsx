@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { materialPresets } from '@/three/materials/metallicMaterials';
 import type { PerformanceTier } from '@/types/portfolio';
@@ -17,6 +17,7 @@ export function HeroSculpture({
   tier,
   reducedMotion,
 }: HeroSculptureProps) {
+  const { viewport } = useThree();
   const rootRef = useRef<THREE.Group>(null);
   const outerRingRef = useRef<THREE.Mesh>(null);
   const innerRingRef = useRef<THREE.Mesh>(null);
@@ -50,7 +51,7 @@ export function HeroSculpture({
     const damp = Math.min(1, delta * 4);
 
     if (rootRef.current) {
-      const targetX = isMobile ? 0 : 1.45;
+      const targetX = isMobile ? 0 : Math.min(2.8, Math.max(1.35, viewport.width * 0.22));
       const targetY = isMobile ? 0.55 - scrollProgress * 0.9 : 0.1 - scrollProgress * 1.1;
       rootRef.current.position.x = THREE.MathUtils.lerp(rootRef.current.position.x, targetX, damp);
       rootRef.current.position.y = THREE.MathUtils.lerp(rootRef.current.position.y, targetY, damp);
@@ -85,7 +86,7 @@ export function HeroSculpture({
   });
 
   const radialSegments = tier === 'low' ? 32 : 64;
-  const scale = isMobile ? 0.72 : 1;
+  const scale = isMobile ? 0.72 : Math.min(1.22, Math.max(0.88, viewport.width / 8.5));
 
   return (
     <group

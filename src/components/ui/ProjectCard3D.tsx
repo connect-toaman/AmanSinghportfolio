@@ -41,7 +41,7 @@ export function ProjectCard3D({ project, index }: ProjectCard3DProps) {
       }`}
     >
       <div>
-        <div className="mb-5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-ash">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ash">
           <span>
             0{index + 1} / {project.category}
           </span>

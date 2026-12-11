@@ -38,16 +38,16 @@ export function Navbar() {
               navigate('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-3 text-platinum hover:text-silver transition-colors"
+            className="flex items-center gap-3 text-platinum hover:text-silver transition-colors shrink-0"
             aria-label="Aman Kumar Singh Home"
           >
             <MonogramLogo size={34} />
-            <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.2em] text-silver">
+            <span className="hidden lg:inline whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] text-silver">
               Aman Kumar Singh
             </span>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
@@ -56,21 +56,21 @@ export function Navbar() {
                   e.preventDefault();
                   handleNavigate(item.href);
                 }}
-                className="font-mono text-xs uppercase tracking-[0.18em] text-silver hover:text-platinum transition-colors"
+                className="whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] text-silver hover:text-platinum transition-colors"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <a
               href="/#contact"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavigate('/#contact');
               }}
-              className="hidden sm:inline-flex items-center border border-silver/30 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-platinum hover:border-platinum hover:bg-platinum hover:text-obsidian transition-colors"
+              className="hidden sm:inline-flex whitespace-nowrap items-center border border-silver/30 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-platinum hover:border-platinum hover:bg-platinum hover:text-obsidian transition-colors"
             >
               Get in Touch
             </a>
@@ -79,7 +79,7 @@ export function Navbar() {
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center border border-silver/20 text-platinum hover:border-platinum md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center border border-silver/20 text-platinum hover:border-platinum lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>

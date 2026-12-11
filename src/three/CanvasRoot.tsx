@@ -30,10 +30,11 @@ export function CanvasRoot() {
     <WebGLErrorBoundary fallback={<StaticFallbackBackdrop />}>
       <div
         aria-hidden="true"
-        className="fixed inset-0 z-0 pointer-events-auto"
+        className="fixed inset-0 z-0 w-full h-[100svh] pointer-events-auto"
         style={{ touchAction: 'pan-y' }}
       >
         <Canvas
+          className="w-full h-full block"
           dpr={dpr}
           camera={{ position: [0, 0, isMobile ? 8.8 : 6.4], fov: isMobile ? 48 : 42, near: 0.1, far: 45 }}
           gl={{

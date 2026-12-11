@@ -15,45 +15,47 @@ export function SkillsSection() {
     <section
       id="skills"
       aria-label="Technical Skills"
-      className="container-editorial border-t border-silver/10 py-24 md:py-32"
+      className="section-viewport w-full border-t border-silver/10"
     >
-      <SectionHeader
-        index="02"
-        eyebrow="Capabilities"
-        title="Technical Stack"
-        subtitle={workflowNote}
-      />
+      <div className="container-editorial">
+        <SectionHeader
+          index="02"
+          eyebrow="Capabilities"
+          title="Technical Stack"
+          subtitle={workflowNote}
+        />
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {skillCategories.map((category) => (
-          <div
-            key={category.id}
-            data-reveal
-            className="glass-panel p-6 sm:p-8 flex flex-col justify-between"
-          >
-            <h3 className="font-mono text-xs uppercase tracking-[0.22em] text-silver mb-6">
-              {category.title}
-            </h3>
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {skillCategories.map((category) => (
+            <div
+              key={category.id}
+              data-reveal
+              className="glass-panel p-6 sm:p-7 flex flex-col justify-between"
+            >
+              <h3 className="font-mono text-xs uppercase tracking-[0.22em] text-silver mb-6">
+                {category.title}
+              </h3>
 
-            <ul className="divide-y divide-silver/10">
-              {category.items.map((skill) => (
-                <li
-                  key={skill.name}
-                  className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0"
-                >
-                  <span className="font-display text-base sm:text-lg text-platinum">
-                    {skill.name}
-                  </span>
-                  <span
-                    className={`border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] ${levelBadgeStyles[skill.level]}`}
+              <ul className="divide-y divide-silver/10">
+                {category.items.map((skill) => (
+                  <li
+                    key={skill.name}
+                    className="flex items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0"
                   >
-                    {skill.level}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+                    <span className="font-display text-base sm:text-lg text-platinum">
+                      {skill.name}
+                    </span>
+                    <span
+                      className={`shrink-0 border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] ${levelBadgeStyles[skill.level]}`}
+                    >
+                      {skill.level}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -23,8 +23,8 @@
 
   /* Spacing & Layout */
   --nav-height: 4.5rem;
-  --container-max: 82rem;
-  --section-py: clamp(5rem, 10vw, 9rem);
+  --container-max: 100%;
+  --section-py: clamp(4.5rem, 7vw, 7.5rem);
 
   /* Motion Curves */
   --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);

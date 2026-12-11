@@ -49,7 +49,8 @@ export function ProjectDetailPage() {
   const nextProject = projectsData[(currentIndex + 1) % projectsData.length];
 
   return (
-    <article ref={containerRef} className="container-editorial py-16 md:py-24">
+    <article ref={containerRef} className="w-full min-h-[calc(100svh-var(--nav-height))] py-12 md:py-16">
+      <div className="container-editorial">
       <PageMeta title={project.title} description={project.summary} />
 
       {/* Top Navigation */}
@@ -124,34 +125,35 @@ export function ProjectDetailPage() {
         </div>
       </header>
 
-      {/* Media Showcase */}
-      <div data-reveal className="mt-12 glass-panel p-3">
-        {project.imageUrl ? (
-          <img
-            src={project.imageUrl}
-            alt={`${project.title} preview`}
-            className="aspect-video w-full object-cover"
-          />
-        ) : (
-          <MediaPlaceholder label={`${project.title} — Screenshot Pending`} />
-        )}
-      </div>
+      {/* Media Showcase + Problem & Overview */}
+      <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+        <div data-reveal className="glass-panel p-3 lg:col-span-7 flex flex-col justify-center">
+          {project.imageUrl ? (
+            <img
+              src={project.imageUrl}
+              alt={`${project.title} preview`}
+              className="aspect-video w-full object-cover"
+            />
+          ) : (
+            <MediaPlaceholder label={`${project.title} — Screenshot Pending`} />
+          )}
+        </div>
 
-      {/* Problem / Objective & Overview */}
-      <div className="mt-14 grid gap-8 lg:grid-cols-12">
-        <section data-reveal className="glass-panel p-6 sm:p-8 lg:col-span-6">
-          <h2 className="font-mono text-xs uppercase tracking-[0.22em] text-silver">
-            Problem &amp; Objective
-          </h2>
-          <p className="mt-4 text-base text-platinum/90 leading-relaxed">{project.objective}</p>
-        </section>
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          <section data-reveal className="glass-panel p-6 sm:p-8 flex-1 flex flex-col justify-center">
+            <h2 className="font-mono text-xs uppercase tracking-[0.22em] text-silver">
+              Problem &amp; Objective
+            </h2>
+            <p className="mt-4 text-base text-platinum/90 leading-relaxed">{project.objective}</p>
+          </section>
 
-        <section data-reveal className="glass-panel p-6 sm:p-8 lg:col-span-6">
-          <h2 className="font-mono text-xs uppercase tracking-[0.22em] text-silver">
-            Project Overview
-          </h2>
-          <p className="mt-4 text-base text-platinum/90 leading-relaxed">{project.description}</p>
-        </section>
+          <section data-reveal className="glass-panel p-6 sm:p-8 flex-1 flex flex-col justify-center">
+            <h2 className="font-mono text-xs uppercase tracking-[0.22em] text-silver">
+              Project Overview
+            </h2>
+            <p className="mt-4 text-base text-platinum/90 leading-relaxed">{project.description}</p>
+          </section>
+        </div>
       </div>
 
       {/* Technical Stack, Features & Implementation */}
@@ -245,6 +247,7 @@ export function ProjectDetailPage() {
           <span>All Featured Projects</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
+      </div>
       </div>
     </article>
   );

@@ -30,7 +30,7 @@ export function MobileDrawer({ open, onClose, items, onNavigate }: MobileDrawerP
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-obsidian/95 backdrop-blur-xl p-6 md:hidden"
+      className="fixed inset-0 z-50 flex flex-col justify-between bg-obsidian/95 backdrop-blur-xl p-6 lg:hidden"
     >
       <div className="flex items-center justify-between">
         <span className="font-mono text-xs uppercase tracking-[0.2em] text-ash">Navigation</span>
